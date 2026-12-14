@@ -13,7 +13,7 @@ The first development start optimizes the source photographs into compressed, re
 
 ## GitHub Pages
 
-The `main` branch deploys automatically to `https://poluarunkumar627.github.io/mana-ruchulu/` through `.github/workflows/deploy-pages.yml`. In the repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions**. The workflow builds on Windows because image optimization uses PowerShell, and it publishes a `404.html` fallback for React Router routes. Run `npm run build:github-pages` to create the project-path production build locally.
+The `main` branch deploys automatically to `https://poluarunkumar627.github.io/mana-ruchulu/` through `.github/workflows/deploy-pages.yml`. In the repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions**. The workflow builds on Windows because image optimization uses PowerShell. The build creates static entry files for every app route (including product pages) so direct links return successfully, and publishes a `404.html` fallback for unknown routes. Run `npm run build:github-pages` to create the project-path production build locally.
 
 ## Routes
 

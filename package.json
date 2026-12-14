@@ -9,7 +9,7 @@
     "dev": "vite",
     "prebuild": "npm run assets:optimize",
     "build": "tsc -b && vite build",
-    "build:github-pages": "npm run assets:optimize && tsc -b && vite build --base=/mana-ruchulu/",
+    "build:github-pages": "npm run assets:optimize && tsc -b && vite build --base=/mana-ruchulu/ && node scripts/generate-route-pages.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
