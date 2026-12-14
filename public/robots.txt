@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://manaruchulu.com/sitemap.xml
+Sitemap: https://poluarunkumar627.github.io/mana-ruchulu/sitemap.xml

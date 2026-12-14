@@ -18,7 +18,7 @@ import {
   X,
 } from "lucide-react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { findProduct, formatPrice, type Product } from "./data";
+import { assetUrl, findProduct, formatPrice, type Product } from "./data";
 import { useCart } from "./store";
 
 const pageMeta: Record<string, { title: string; description: string }> = {
@@ -94,13 +94,14 @@ export function Seo({ product }: { product?: Product }) {
       canonical.rel = "canonical";
       document.head.appendChild(canonical);
     }
-    canonical.href = `${window.location.origin}${pathname}`;
+    const routePath = pathname === "/" ? "" : pathname.replace(/^\/+/, "");
+    canonical.href = new URL(`${import.meta.env.BASE_URL}${routePath}`, window.location.origin).href;
     setOpenGraph("og:title", meta.title);
     setOpenGraph("og:description", meta.description);
     setOpenGraph("og:url", canonical.href);
     setOpenGraph(
       "og:image",
-      new URL(product?.image || "/images/hero/hero1.jpg", window.location.origin).href,
+      new URL(product?.image || assetUrl("images/hero/hero1.jpg"), window.location.origin).href,
     );
 
     const jsonLd = product
@@ -121,7 +122,7 @@ export function Seo({ product }: { product?: Product }) {
             servesCuisine: "Indian",
             telephone: "+91 83092 82888",
             openingHours: "Mo-Su 10:00-23:00",
-            url: window.location.origin,
+            url: canonical.href,
           }
         : null;
 

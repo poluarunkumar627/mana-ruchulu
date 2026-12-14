@@ -11,6 +11,9 @@ export type Product = {
   note: string;
 };
 
+export const assetUrl = (path: string) =>
+  `${import.meta.env.BASE_URL}${path.replace(/^\/+/, "")}`;
+
 export const products: Product[] = [
   {
     id: "crispy-samosa",
@@ -18,7 +21,7 @@ export const products: Product[] = [
     description: "Golden pastry with a warmly spiced potato filling.",
     category: "Starters",
     price: 99,
-    image: "/images/dishes/samosa.jpg",
+    image: assetUrl("images/dishes/samosa.jpg"),
     imageAlt: "Golden crispy samosas served fresh",
     note: "A familiar favourite, made for sharing.",
   },
@@ -28,7 +31,7 @@ export const products: Product[] = [
     description: "Crisp mixed vegetable fritters, made to enjoy with chutney.",
     category: "Starters",
     price: 149,
-    image: "/images/dishes/pakora.jpg",
+    image: assetUrl("images/dishes/pakora.jpg"),
     imageAlt: "Freshly fried vegetable pakora",
     note: "A comforting, crunchy start.",
   },
@@ -38,7 +41,7 @@ export const products: Product[] = [
     description: "Fragrant basmati rice layered with tender chicken.",
     category: "Mains",
     price: 349,
-    image: "/images/dishes/biryani.jpg",
+    image: assetUrl("images/dishes/biryani.jpg"),
     imageAlt: "Aromatic chicken biryani with basmati rice",
     note: "A signature comfort meal.",
   },
@@ -48,7 +51,7 @@ export const products: Product[] = [
     description: "Tender chicken in a rich, creamy tomato curry.",
     category: "Mains",
     price: 299,
-    image: "/images/dishes/curry.jpg",
+    image: assetUrl("images/dishes/curry.jpg"),
     imageAlt: "Butter chicken in a creamy tomato sauce",
     note: "Slow comfort, spoon after spoon.",
   },
@@ -58,7 +61,7 @@ export const products: Product[] = [
     description: "Soft paneer in a gently spiced tomato gravy.",
     category: "Mains",
     price: 249,
-    image: "/images/dishes/paneer.jpg",
+    image: assetUrl("images/dishes/paneer.jpg"),
     imageAlt: "Paneer butter masala in a rich sauce",
     note: "A vegetarian table favourite.",
   },
@@ -68,7 +71,7 @@ export const products: Product[] = [
     description: "Soft milk dumplings finished in fragrant sugar syrup.",
     category: "Desserts",
     price: 129,
-    image: "/images/dishes/gulab-jamun.jpg",
+    image: assetUrl("images/dishes/gulab-jamun.jpg"),
     imageAlt: "Gulab jamun finished in syrup",
     note: "A little sweetness to end on.",
   },
@@ -78,7 +81,7 @@ export const products: Product[] = [
     description: "Creamy rice pudding with delicate cardamom notes.",
     category: "Desserts",
     price: 149,
-    image: "/images/dishes/kheer.jpg",
+    image: assetUrl("images/dishes/kheer.jpg"),
     imageAlt: "Traditional creamy rice kheer",
     note: "Made for a slower moment.",
   },
@@ -88,7 +91,7 @@ export const products: Product[] = [
     description: "A refreshing yoghurt drink blended with mango.",
     category: "Drinks",
     price: 99,
-    image: "/images/dishes/mango-lassi.jpg",
+    image: assetUrl("images/dishes/mango-lassi.jpg"),
     imageAlt: "Chilled mango lassi",
     note: "A cool companion to your meal.",
   },
@@ -98,7 +101,7 @@ export const products: Product[] = [
     description: "Indian tea simmered with milk and warming spices.",
     category: "Drinks",
     price: 79,
-    image: "/images/dishes/masala-chai.jpg",
+    image: assetUrl("images/dishes/masala-chai.jpg"),
     imageAlt: "A freshly brewed cup of masala chai",
     note: "A warm pause, any time of day.",
   },

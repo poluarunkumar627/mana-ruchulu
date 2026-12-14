@@ -21,7 +21,7 @@ import {
   Utensils,
 } from "lucide-react";
 import { Link, Navigate, useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
-import { categories, findProduct, formatPrice, products, type MenuCategory } from "./data";
+import { assetUrl, categories, findProduct, formatPrice, products, type MenuCategory } from "./data";
 import {
   Eyebrow,
   OrderSummary,
@@ -62,7 +62,7 @@ export function HomePage() {
             <div className="hero-art">
               <div className="hero-image-frame">
                 <img
-                  src="/images/hero/kitchen-team.jpg"
+                  src={assetUrl("images/hero/kitchen-team.jpg")}
                   alt="Mana Ruchulu kitchen team preparing a meal with fresh ingredients"
                   width="1536"
                   height="1024"
@@ -108,7 +108,7 @@ export function HomePage() {
         <section className="philosophy-section">
           <div className="shell philosophy-layout">
             <Reveal className="philosophy-photo">
-              <img src="/images/hero/kitchen-team.jpg" alt="The Mana Ruchulu kitchen team cooking together" loading="lazy" width="1536" height="1024" />
+              <img src={assetUrl("images/hero/kitchen-team.jpg")} alt="The Mana Ruchulu kitchen team cooking together" loading="lazy" width="1536" height="1024" />
               <span className="photo-caption">A little care goes a long way.</span>
             </Reveal>
             <Reveal className="philosophy-copy">
@@ -303,7 +303,7 @@ export function AboutPage() {
         <PageIntro eyebrow="Our story" title={<>A little care<br />goes a <em>long way.</em></>} description="Mana Ruchulu brings familiar Indian flavours and thoughtful preparation together — with the warmth of a meal made at home." />
         <section className="section about-story">
           <div className="shell about-story-layout">
-            <Reveal className="about-story-image"><img src="/images/hero/kitchen-team.jpg" alt="Mana Ruchulu kitchen team preparing a meal" loading="lazy" width="1536" height="1024" /><span>Care in the making</span></Reveal>
+            <Reveal className="about-story-image"><img src={assetUrl("images/hero/kitchen-team.jpg")} alt="Mana Ruchulu kitchen team preparing a meal" loading="lazy" width="1536" height="1024" /><span>Care in the making</span></Reveal>
             <Reveal className="about-story-copy"><Eyebrow>What matters to us</Eyebrow><h2>Good food starts<br />with <em>good care.</em></h2><p>We believe a memorable meal is more than what is on the plate. It is the ingredients chosen, the attention in the cooking, and the care taken to send it on its way.</p><p>Our menu reflects the familiar dishes we love. Our focus is simple: thoughtful preparation, a consistent experience, and food that feels at home at your table.</p><Link className="text-link" to="/menu">Find something you love <ArrowRight size={16} /></Link></Reveal>
           </div>
         </section>
@@ -334,7 +334,7 @@ export function KitchensPage() {
         <PageIntro eyebrow="Our kitchen" title={<>Made in Hyderabad.<br /><em>Made with heart.</em></>} description="A cloud kitchen built around the comfort of familiar food and the care of a freshly prepared meal." />
         <section className="section kitchens-page">
           <div className="shell kitchen-detail-grid">
-            <Reveal className="kitchen-detail-image"><img src="/images/hero/kitchen-team.jpg" alt="Mana Ruchulu cooks at work in a kitchen" loading="lazy" width="1536" height="1024" /></Reveal>
+            <Reveal className="kitchen-detail-image"><img src={assetUrl("images/hero/kitchen-team.jpg")} alt="Mana Ruchulu cooks at work in a kitchen" loading="lazy" width="1536" height="1024" /></Reveal>
             <Reveal className="kitchen-detail-card">
               <span className="kitchen-pin"><MapPin size={19} /></span>
               <Eyebrow>Service area</Eyebrow>
