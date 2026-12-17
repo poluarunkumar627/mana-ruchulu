@@ -188,6 +188,13 @@ export function MenuPage() {
   const [category, setCategory] = useState<MenuCategory>(initialCategory);
   const [query, setQuery] = useState("");
 
+  useEffect(() => {
+    const nextCategory = categories.includes(params.get("category") as MenuCategory)
+      ? (params.get("category") as MenuCategory)
+      : "All";
+    setCategory(nextCategory);
+  }, [params]);
+
   const filtered = useMemo(() => {
     const normalized = query.trim().toLowerCase();
     return products.filter((product) => {

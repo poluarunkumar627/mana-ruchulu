@@ -103,6 +103,22 @@ export function Seo({ product }: { product?: Product }) {
       "og:image",
       new URL(product?.image || assetUrl("images/hero/hero1.jpg"), window.location.origin).href,
     );
+    const setTwitter = (name: string, content: string) => {
+      let tag = document.querySelector<HTMLMetaElement>(`meta[name="${name}"]`);
+      if (!tag) {
+        tag = document.createElement("meta");
+        tag.name = name;
+        document.head.appendChild(tag);
+      }
+      tag.content = content;
+    };
+    setTwitter("twitter:card", "summary_large_image");
+    setTwitter("twitter:title", meta.title);
+    setTwitter("twitter:description", meta.description);
+    setTwitter(
+      "twitter:image",
+      new URL(product?.image || assetUrl("images/hero/hero1.jpg"), window.location.origin).href,
+    );
 
     const jsonLd = product
       ? {
@@ -125,6 +141,20 @@ export function Seo({ product }: { product?: Product }) {
             url: canonical.href,
           }
         : null;
+
+    let robots = document.querySelector<HTMLMetaElement>('meta[name="robots"]');
+    if (!robots) {
+      robots = document.createElement("meta");
+      robots.name = "robots";
+      document.head.appendChild(robots);
+    }
+    const isKnownPath =
+      pathname === "/" ||
+      ["/about", "/cart", "/checkout", "/confirmation", "/contact", "/kitchens", "/menu", "/privacy", "/terms"].includes(pathname) ||
+      Boolean(product) ||
+      pathname.startsWith("/menu/") && Boolean(findProduct(pathname.slice("/menu/".length)));
+    const shouldIndex = isKnownPath && !["/cart", "/checkout", "/confirmation"].includes(pathname);
+    robots.content = shouldIndex ? "index, follow" : "noindex, nofollow";
 
     document.getElementById("page-jsonld")?.remove();
     if (jsonLd) {
