@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Route, Routes, useLocation } from "react-router-dom";
 import { Footer, Header } from "./components";
+import AdminPage from "./admin";
 import {
   AboutPage,
   CartPage,
@@ -26,11 +27,15 @@ function ScrollToTop() {
 }
 
 export default function App() {
+  const { pathname } = useLocation();
+  const isAdminPage = pathname.startsWith("/admin");
+
   return (
     <>
       <ScrollToTop />
-      <Header />
+      {!isAdminPage && <Header />}
       <Routes>
+        <Route path="/admin/*" element={<AdminPage />} />
         <Route path="/" element={<HomePage />} />
         <Route path="/menu" element={<MenuPage />} />
         <Route path="/menu/:productId" element={<ProductPage />} />
@@ -44,7 +49,7 @@ export default function App() {
         <Route path="/terms" element={<LegalPage kind="terms" />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
-      <Footer />
+      {!isAdminPage && <Footer />}
     </>
   );
 }

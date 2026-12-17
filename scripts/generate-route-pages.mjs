@@ -20,6 +20,7 @@ if (new Set(productIds).size !== productIds.length) {
 
 const routes = [
   "/about",
+  "/admin",
   "/cart",
   "/checkout",
   "/confirmation",
@@ -40,6 +41,10 @@ const pageMetadata = new Map([
   ["/about", {
     title: "Our Story | Mana Ruchulu",
     description: "Learn about the care and homestyle cooking behind Mana Ruchulu.",
+  }],
+  ["/admin", {
+    title: "Staff Portal | Mana Ruchulu",
+    description: "Secure staff portal for Mana Ruchulu operations.",
   }],
   ["/cart", {
     title: "Your Cart | Mana Ruchulu",
@@ -104,7 +109,7 @@ const routeHtml = (route) => {
   if (!metadata) throw new Error(`Missing page metadata for route: ${route}`);
 
   const canonicalUrl = `${siteUrl}${route === "/" ? "/" : route}`;
-  const robots = ["/cart", "/checkout", "/confirmation"].includes(route)
+  const robots = ["/admin", "/cart", "/checkout", "/confirmation"].includes(route)
     ? '<meta name="robots" content="noindex, nofollow" />'
     : "";
   const replacements = [
