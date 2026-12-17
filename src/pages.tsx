@@ -20,8 +20,8 @@ import {
   X,
   Utensils,
 } from "lucide-react";
-import { Link, Navigate, useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
-import { assetUrl, categories, findProduct, formatPrice, products, type MenuCategory } from "./data";
+import { Link, Navigate, useLocation, useParams, useSearchParams } from "react-router-dom";
+import { assetUrl, businessWhatsAppNumber, categories, findProduct, formatPrice, products, type MenuCategory } from "./data";
 import {
   Eyebrow,
   OrderSummary,
@@ -129,7 +129,7 @@ export function HomePage() {
               {[
                 { n: "01", icon: <Search size={22} />, title: "Find your favourite", text: "Take a look through our menu and find something that feels just right." },
                 { n: "02", icon: <ShoppingBagIcon />, title: "Build your basket", text: "Add dishes you love. Your basket stays here while you browse." },
-                { n: "03", icon: <Utensils size={22} />, title: "Enjoy the moment", text: "We’re getting ready for real ordering. Checkout is a preview for now." },
+                { n: "03", icon: <Utensils size={22} />, title: "Send your request", text: "Continue to WhatsApp with your order details. The kitchen confirms availability and final delivery costs." },
               ].map((step) => (
                 <Reveal key={step.n} className="step-card">
                   <div className="step-top"><span>{step.n}</span><div className="step-icon">{step.icon}</div></div>
@@ -292,7 +292,7 @@ export function ProductPage() {
               >
                 {added ? <><Check size={17} /> Added to basket</> : <>Add to basket <Plus size={17} /></>}
               </button>
-              <p className="product-detail-disclaimer">Basket building is available for preview. Orders and payment are not submitted.</p>
+              <p className="product-detail-disclaimer">Continue to WhatsApp with your order request. Payment is not processed here.</p>
               <div className="detail-points"><span><Leaf size={16} /> Prepared fresh</span><span><PackageCheck size={16} /> Packed with care</span></div>
             </div>
           </div>
@@ -439,7 +439,7 @@ export function CartPage() {
                   );
                 })}
               </div>
-              <aside className="cart-summary"><OrderSummary /><Link to="/checkout" className="button button-dark button-full">Continue to preview <ArrowRight size={16} /></Link><p className="preview-disclaimer">No order or payment is submitted in this demo.</p><Link to="/menu" className="text-link"><ArrowLeft size={15} /> Keep browsing</Link></aside>
+              <aside className="cart-summary"><OrderSummary /><Link to="/checkout" className="button button-dark button-full">Continue to checkout <ArrowRight size={16} /></Link><p className="preview-disclaimer">Checkout opens a WhatsApp draft. You must send it and receive confirmation; payment is not connected.</p><Link to="/menu" className="text-link"><ArrowLeft size={15} /> Keep browsing</Link></aside>
             </div>
           )}
         </div>
@@ -453,7 +453,6 @@ const previewStorageKey = "mana-ruchulu-checkout-preview-v1";
 
 export function CheckoutPage() {
   const { lines, subtotal, location, setLocation } = useCart();
-  const navigate = useNavigate();
   const [details, setDetails] = useState<CheckoutDetails>({ name: "", email: "", phone: "", address: "", instructions: "" });
 
   if (!lines.length) return <Navigate to="/cart" replace />;
@@ -468,9 +467,31 @@ export function CheckoutPage() {
       );
     }
     if (!event.currentTarget.reportValidity()) return;
-    const preview = { details, location, lines, subtotal, createdAt: new Date().toISOString() };
-    sessionStorage.setItem(previewStorageKey, JSON.stringify(preview));
-    navigate("/confirmation", { state: { preview: true } });
+    const itemLines = lines.flatMap((line) => {
+      const product = findProduct(line.productId);
+      return product
+        ? [`- ${product.name} × ${line.quantity} — ${formatPrice(product.price * line.quantity)}`]
+        : [];
+    });
+    const message = [
+      "Hello Mana Ruchulu, I would like to place an order request.",
+      "",
+      `Name: ${details.name}`,
+      `Phone: ${details.phone}`,
+      `Email: ${details.email}`,
+      `Delivery area: ${location}`,
+      `Address: ${details.address}`,
+      details.instructions ? `Instructions: ${details.instructions}` : "",
+      "",
+      "Items:",
+      ...itemLines,
+      `Listed subtotal: ${formatPrice(subtotal)}`,
+      "Please confirm item availability, delivery coverage, delivery charges, taxes, and the final amount.",
+      "This is an order request, not a confirmed order. Please reply to confirm.",
+    ].filter(Boolean).join("\n");
+    window.location.assign(
+      `https://wa.me/${businessWhatsAppNumber}?text=${encodeURIComponent(message)}`,
+    );
   };
 
   const update = (key: keyof CheckoutDetails, value: string) => setDetails((current) => ({ ...current, [key]: value }));
@@ -481,18 +502,18 @@ export function CheckoutPage() {
       <main className="section checkout-page">
         <div className="shell">
           <Link to="/cart" className="back-link"><ArrowLeft size={15} /> Back to basket</Link>
-          <PageIntro compact eyebrow="Checkout preview" title={<>A few details,<br /><em>then a look over.</em></>} description="This page is for reviewing the experience. It does not place an order or process payment." />
+          <PageIntro compact eyebrow="WhatsApp order request" title={<>A few details,<br /><em>then a look over.</em></>} description="Continue to WhatsApp with a prefilled order request. Review it there and press Send; your order is not confirmed until the kitchen replies." />
           <div className="checkout-layout">
             <form className="checkout-form" onSubmit={submit}>
-              <div className="checkout-form-heading"><span>01</span><div><h2>Your details</h2><p>All fields marked required are needed for this preview.</p></div></div>
+              <div className="checkout-form-heading"><span>01</span><div><h2>Your details</h2><p>These details are included in the WhatsApp draft.</p></div></div>
               <label>Full name<input required autoComplete="name" maxLength={100} value={details.name} onChange={(event) => update("name", event.target.value)} placeholder="Name on the door" /></label>
               <div className="form-row"><label>Email address<input type="email" required autoComplete="email" maxLength={254} value={details.email} onChange={(event) => update("email", event.target.value)} placeholder="you@example.com" /></label><label>Phone<input name="phone" type="tel" required autoComplete="tel" maxLength={24} value={details.phone} onChange={(event) => { event.currentTarget.setCustomValidity(""); update("phone", event.currentTarget.value); }} placeholder="+91 00000 00000" /></label></div>
-              <div className="checkout-form-heading second"><span>02</span><div><h2>Where to?</h2><p>No address is stored or sent to a delivery service.</p></div></div>
+              <div className="checkout-form-heading second"><span>02</span><div><h2>Where to?</h2><p>Your address is shared with WhatsApp to prefill the draft; it reaches the business if you press Send.</p></div></div>
               <label>City<select required value={location} onChange={(event) => setLocation(event.target.value)}><option value="">Choose your city</option><option value="Hyderabad">Hyderabad · service coverage not confirmed</option></select></label>
               <label>Delivery address<input required autoComplete="street-address" maxLength={200} value={details.address} onChange={(event) => update("address", event.target.value)} placeholder="House, street, and area" /></label>
               <label>Anything we should know? <span className="optional">(optional)</span><textarea rows={3} maxLength={500} value={details.instructions} onChange={(event) => update("instructions", event.target.value)} placeholder="A nearby landmark, gate note, or something else…" /></label>
-              <button className="button button-dark button-large" type="submit">Create order preview <ArrowRight size={16} /></button>
-              <p className="checkout-note"><ShieldCheck size={16} /> This preview is saved only in this browser session. No order, email, or payment is sent.</p>
+              <button className="button button-dark button-large" type="submit">Continue to WhatsApp <ArrowRight size={16} /></button>
+              <p className="checkout-note"><ShieldCheck size={16} /> Your details are shared with WhatsApp to prefill the message. The message is sent to the business only if you press Send; wait for the kitchen to confirm. Payment is not processed here.</p>
             </form>
             <aside className="checkout-aside"><OrderSummary /><div className="checkout-secure-note"><ShieldCheck size={17} /><span>No payment details requested.<br /><b>Payments are not connected.</b></span></div></aside>
           </div>
@@ -556,17 +577,17 @@ export function LegalPage({ kind }: { kind: "privacy" | "terms" }) {
           title={privacy
             ? <>Your information,<br /><em>handled with care.</em></>
             : <>A clear note<br /><em>before you browse.</em></>}
-          description="This starter storefront is a design preview, not a live ordering service."
+          description="Checkout can prepare a WhatsApp order request. Orders and payments still require business confirmation."
         />
         <section className="section legal-page">
           <div className="shell legal-copy">
             <Eyebrow>{privacy ? "Preview data" : "Demo limitations"}</Eyebrow>
             <h2>{privacy ? "What this demo stores" : "What this site does not do"}</h2>
             <p>{privacy
-              ? "Your cart and selected city are stored in local browser storage to preserve the storefront preview. Checkout details are kept in session storage only to display the preview summary."
-              : "This site does not submit orders, take payment, calculate live delivery costs, check address coverage, or send contact-form messages."}</p>
+              ? "Your cart and selected city are stored in local browser storage. When you continue from checkout, the details you entered and your basket are included in a WhatsApp link request to prefill a message addressed to the business number shown on this site. WhatsApp receives that link data even if you do not press Send; the message itself is sent to the business only if you press Send. WhatsApp handles this information under its own privacy terms."
+              : "This site does not automatically submit or confirm orders, take payment, calculate live delivery costs, check address coverage, or send contact-form messages. Checkout opens WhatsApp with a prefilled order request; you must press Send, and the kitchen must confirm the order."}</p>
             <p>{privacy
-              ? "The demo does not send form data or checkout details to a server. Clear this browser’s site storage to remove saved cart and location preferences."
+              ? "The Mana Ruchulu site does not submit checkout details to its own backend. Continuing to WhatsApp shares the prefilled data with WhatsApp. Clear this browser’s site storage to remove saved cart and location preferences."
               : "Prices, business details, location hours, and menu availability should be confirmed by Mana Ruchulu before launch. A verified privacy policy, order terms, and service details should replace this note before the site goes live."}</p>
             <Link to="/contact" className="text-link">Contact the team <ArrowRight size={16} /></Link>
           </div>

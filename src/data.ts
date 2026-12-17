@@ -14,6 +14,8 @@ export type Product = {
 export const assetUrl = (path: string) =>
   `${import.meta.env.BASE_URL}${path.replace(/^\/+/, "")}`;
 
+export const businessWhatsAppNumber = "918309282888";
+
 export const products: Product[] = [
   {
     id: "crispy-samosa",

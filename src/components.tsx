@@ -45,8 +45,8 @@ const pageMeta: Record<string, { title: string; description: string }> = {
   },
   "/cart": { title: "Your Cart | Mana Ruchulu", description: "Review your Mana Ruchulu basket." },
   "/checkout": {
-    title: "Checkout Preview | Mana Ruchulu",
-    description: "Review your delivery details and basket before an ordering service is connected.",
+    title: "Order via WhatsApp | Mana Ruchulu",
+    description: "Review your order request and continue to WhatsApp to contact Mana Ruchulu.",
   },
   "/confirmation": {
     title: "Order Preview | Mana Ruchulu",
@@ -317,7 +317,7 @@ export function Footer() {
         <div className="footer-bottom">
           <span>© 2026 Mana Ruchulu. Made with care.</span>
           <div><Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link></div>
-          <span className="footer-note">Ordering & payment integrations are not connected.</span>
+          <span className="footer-note">WhatsApp order requests; payments are not connected.</span>
         </div>
       </div>
     </footer>
@@ -470,9 +470,9 @@ export function OrderSummary() {
           </div>
         );
       })}
-      <div className="summary-line"><span>Delivery</span><span className="muted">Confirmed at launch</span></div>
+      <div className="summary-line"><span>Delivery</span><span className="muted">Confirm via WhatsApp</span></div>
       <div className="summary-total"><span>Subtotal</span><strong>{formatPrice(subtotal)}</strong></div>
-      <small>Taxes, delivery, and final availability are not calculated in this preview.</small>
+      <small>Delivery, taxes, and availability are confirmed by the kitchen via WhatsApp.</small>
     </div>
   );
 }

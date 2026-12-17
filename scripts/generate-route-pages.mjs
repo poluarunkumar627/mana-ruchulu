@@ -46,8 +46,8 @@ const pageMetadata = new Map([
     description: "Review your Mana Ruchulu basket.",
   }],
   ["/checkout", {
-    title: "Checkout Preview | Mana Ruchulu",
-    description: "Review your delivery details and basket before an ordering service is connected.",
+    title: "Order via WhatsApp | Mana Ruchulu",
+    description: "Review your order request and continue to WhatsApp to contact Mana Ruchulu.",
   }],
   ["/contact", {
     title: "Contact | Mana Ruchulu",
